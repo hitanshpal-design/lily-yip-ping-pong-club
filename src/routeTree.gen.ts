@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CampsCoachingRouteImport } from './routes/camps-coaching'
+import { Route as FieldTripsBookingsRouteImport } from './routes/field-trips-bookings'
+import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as ReserveContactRouteImport } from './routes/reserve-contact'
+import { Route as TournamentsLeaguesRouteImport } from './routes/tournaments-leagues'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampsCoachingRoute = CampsCoachingRouteImport.update({
+  id: '/camps-coaching',
+  path: '/camps-coaching',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldTripsBookingsRoute = FieldTripsBookingsRouteImport.update({
+  id: '/field-trips-bookings',
+  path: '/field-trips-bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReserveContactRoute = ReserveContactRouteImport.update({
+  id: '/reserve-contact',
+  path: '/reserve-contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TournamentsLeaguesRoute = TournamentsLeaguesRouteImport.update({
+  id: '/tournaments-leagues',
+  path: '/tournaments-leagues',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/camps-coaching': typeof CampsCoachingRoute
+  '/field-trips-bookings': typeof FieldTripsBookingsRoute
+  '/membership': typeof MembershipRoute
+  '/news': typeof NewsRoute
+  '/reserve-contact': typeof ReserveContactRoute
+  '/tournaments-leagues': typeof TournamentsLeaguesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/camps-coaching': typeof CampsCoachingRoute
+  '/field-trips-bookings': typeof FieldTripsBookingsRoute
+  '/membership': typeof MembershipRoute
+  '/news': typeof NewsRoute
+  '/reserve-contact': typeof ReserveContactRoute
+  '/tournaments-leagues': typeof TournamentsLeaguesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/camps-coaching': typeof CampsCoachingRoute
+  '/field-trips-bookings': typeof FieldTripsBookingsRoute
+  '/membership': typeof MembershipRoute
+  '/news': typeof NewsRoute
+  '/reserve-contact': typeof ReserveContactRoute
+  '/tournaments-leagues': typeof TournamentsLeaguesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/camps-coaching'
+    | '/field-trips-bookings'
+    | '/membership'
+    | '/news'
+    | '/reserve-contact'
+    | '/tournaments-leagues'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/camps-coaching'
+    | '/field-trips-bookings'
+    | '/membership'
+    | '/news'
+    | '/reserve-contact'
+    | '/tournaments-leagues'
+  id:
+    | '__root__'
+    | '/'
+    | '/camps-coaching'
+    | '/field-trips-bookings'
+    | '/membership'
+    | '/news'
+    | '/reserve-contact'
+    | '/tournaments-leagues'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CampsCoachingRoute: typeof CampsCoachingRoute
+  FieldTripsBookingsRoute: typeof FieldTripsBookingsRoute
+  MembershipRoute: typeof MembershipRoute
+  NewsRoute: typeof NewsRoute
+  ReserveContactRoute: typeof ReserveContactRoute
+  TournamentsLeaguesRoute: typeof TournamentsLeaguesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/camps-coaching': {
+      id: '/camps-coaching'
+      path: '/camps-coaching'
+      fullPath: '/camps-coaching'
+      preLoaderRoute: typeof CampsCoachingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field-trips-bookings': {
+      id: '/field-trips-bookings'
+      path: '/field-trips-bookings'
+      fullPath: '/field-trips-bookings'
+      preLoaderRoute: typeof FieldTripsBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reserve-contact': {
+      id: '/reserve-contact'
+      path: '/reserve-contact'
+      fullPath: '/reserve-contact'
+      preLoaderRoute: typeof ReserveContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tournaments-leagues': {
+      id: '/tournaments-leagues'
+      path: '/tournaments-leagues'
+      fullPath: '/tournaments-leagues'
+      preLoaderRoute: typeof TournamentsLeaguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CampsCoachingRoute: CampsCoachingRoute,
+  FieldTripsBookingsRoute: FieldTripsBookingsRoute,
+  MembershipRoute: MembershipRoute,
+  NewsRoute: NewsRoute,
+  ReserveContactRoute: ReserveContactRoute,
+  TournamentsLeaguesRoute: TournamentsLeaguesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Code is comment-free: the owner asked for no comments in source files.
+- Club facts (contact, hours, events, links, nav) live in `src/lib/site.ts` and news posts in `src/lib/news.ts`, so pages never duplicate them.
+- Shared page chrome and building blocks live in `src/components/site/`; the header and footer wrap `<Outlet />` in `src/routes/__root.tsx`.
+- The site is static: no database, login or server functions.
